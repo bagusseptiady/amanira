@@ -1,0 +1,8 @@
+bin/
+obj/
+Dockerfile
+.dockerignore
+*.user
+*.log
+# Runtime storage (uploads) must never be baked into the image.
+App_Data/

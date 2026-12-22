@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Pengurus — AMANIRA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53d6b85fd66489ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B27',
+        'sage-green': '#24483D',
+        'muted-gold': '#D5B77A',
+        'warm-ivory': '#F5F2EA',
+        'white': '#FFFFFF',
+        'text-primary': '#17231F',
+        'text-secondary': '#66756D',
+        'border': '#E5E8E3',
+        'success': '#21845E',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'danger': '#B45B51',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#5C1813',
+        'primary': '#102B27',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9F7F0',
+        'on-primary-container': '#04201C',
+        'secondary': '#24483D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAEA',
+        'on-secondary-container': '#002018',
+        'tertiary': '#D5B77A',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#402E00',
+        'surface': '#F5F2EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF8F3',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E8E4DA',
+        'on-surface': '#17231F',
+        'on-surface-variant': '#53625A',
+        'outline': '#6B7B72',
+        'outline-variant': '#E5E8E3',
+        'error': '#B45B51',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#5C1813',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'input': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'metric-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-xl">
+
+    <!-- Minimal Top Bar with Back to Public Portal -->
+    <header class="max-w-[1200px] w-full mx-auto flex items-center justify-between">
+      <a href="../public-home-desktop/PublicHomeDesktop.html" class="inline-flex items-center gap-2 min-h-[40px] px-3 py-1.5 rounded text-secondary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Kembali ke Beranda Publik</span>
+      </a>
+
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Prototipe UI</span>
+      </span>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center py-gutter-xl">
+      <section aria-labelledby="login-heading" class="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+
+        <!-- Brand Mark -->
+        <div class="flex flex-col items-center text-center gap-2">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary text-on-primary">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L19 8.5V20H5V8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M9.5 20V14C9.5 12.6193 10.6193 11.5 12 11.5C13.3807 11.5 14.5 12.6193 14.5 14V20" stroke="#D5B77A" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <div>
+            <h1 id="login-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Masuk Pengurus</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1 text-pretty">
+              Khusus untuk pengurus DKM yang berwenang mencatat dan menyetujui publikasi laporan keuangan masjid.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prototype Status Banner -->
+        <div id="login-feedback" role="status" hidden class="bg-primary-container text-on-primary-container border border-outline-variant rounded p-3 text-body-sm flex items-start gap-2">
+          <span class="material-symbols-outlined text-[18px] text-primary mt-0.5" aria-hidden="true">info</span>
+          <span id="login-feedback-text"></span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="admin-login-form" class="flex flex-col gap-4" novalidate>
+          <div>
+            <label for="admin-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface block mb-1.5">Email Pengurus</label>
+            <input id="admin-email" type="email" autocomplete="email" placeholder="bendahara@masjidalikhlas-tebet.id" required class="w-full min-h-[44px] px-3.5 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="admin-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kata Sandi</label>
+              <button id="forgot-btn" type="button" class="text-label-sm font-label text-secondary hover:underline">Lupa kata sandi?</button>
+            </div>
+            <div class="relative">
+              <input id="admin-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required class="w-full min-h-[44px] pl-3.5 pr-11 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded">
+                <span id="toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full min-h-[44px] px-5 py-2.5 bg-primary text-on-primary rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change font-label text-label-lg">
+            <span data-design-text-token="label-lg">Masuk ke Panel Pengurus</span>
+          </button>
+        </form>
+
+        <!-- Jamaah Reassurance Note -->
+        <div class="pt-4 border-t border-outline-variant text-center flex flex-col gap-1.5">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Anda pengunjung jamaah? Anda tidak perlu masuk untuk melihat laporan keuangan masjid.
+          </p>
+          <a href="../public-home-desktop/PublicHomeDesktop.html" class="text-label-md font-label text-primary hover:underline">
+            Lihat Portal Transparansi Publik
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-[1200px] w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        AMANIRA — Mengelola Amanah, Menjaga Kepercayaan.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('admin-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-icon');
+      const feedback = document.getElementById('login-feedback');
+      const feedbackText = document.getElementById('login-feedback-text');
+
+      toggleBtn.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        toggleIcon.textContent = isPw ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isPw ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+
+      document.getElementById('forgot-btn').addEventListener('click', () => {
+        feedbackText.textContent = 'Hubungi koordinator DKM Masjid Al-Ikhlas untuk mengatur ulang akses pengurus.';
+        feedback.removeAttribute('hidden');
+      });
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedbackText.textContent = 'Mode prototipe: panel internal pengurus belum diaktifkan pada fase portal publik ini.';
+        feedback.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

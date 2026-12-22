@@ -1,0 +1,15 @@
+# Build context untuk image Caddy (frontend) — jangan kirim file besar/rahasia ke daemon Docker.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/.vs
+**/*.log
+screens
+backups
+deploy/caddy/certs

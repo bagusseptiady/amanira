@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi Masjid — AMANIRA | Masjid Al-Ikhlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53d6b85fd66489ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B27',
+        'sage-green': '#24483D',
+        'muted-gold': '#D5B77A',
+        'warm-ivory': '#F5F2EA',
+        'white': '#FFFFFF',
+        'text-primary': '#17231F',
+        'text-secondary': '#66756D',
+        'border': '#E5E8E3',
+        'success': '#21845E',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'danger': '#B45B51',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#5C1813',
+        'primary': '#102B27',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9F7F0',
+        'on-primary-container': '#04201C',
+        'secondary': '#24483D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAEA',
+        'on-secondary-container': '#002018',
+        'tertiary': '#D5B77A',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#402E00',
+        'surface': '#F5F2EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF8F3',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E8E4DA',
+        'on-surface': '#17231F',
+        'on-surface-variant': '#53625A',
+        'outline': '#6B7B72',
+        'outline-variant': '#E5E8E3',
+        'error': '#B45B51',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#5C1813',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'input': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'metric-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-20">
+
+    <!-- Compact Mobile Header (identical to Beranda) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-gutter-md h-[60px] flex items-center justify-between gap-2">
+        <a href="../public-home-mobile/PublicHomeMobile.html" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L19 8.5V20H5V8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M9.5 20V14C9.5 12.6193 10.6193 11.5 12 11.5C13.3807 11.5 14.5 12.6193 14.5 14V20" stroke="#D5B77A" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AMANIRA</span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button type="button" class="inline-flex items-center gap-1 min-h-[44px] px-2.5 py-1.5 bg-surface-container-low border border-outline-variant rounded-input text-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">mosque</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Al-Ikhlas</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <nav id="mobile-nav-drawer" aria-label="Menu seluler" hidden class="border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-3 flex flex-col gap-1">
+        <a href="../public-home-mobile/PublicHomeMobile.html" class="min-h-[44px] px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg flex items-center">Beranda</a>
+        <a href="#transaksi" aria-current="page" class="min-h-[44px] px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg flex items-center">Transaksi</a>
+        <a href="#laporan" class="min-h-[44px] px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg flex items-center">Laporan</a>
+        <a href="#tentang-masjid" class="min-h-[44px] px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg flex items-center">Tentang Masjid</a>
+        <div class="pt-2 mt-1 border-t border-outline-variant">
+          <button type="button" class="w-full min-h-[44px] px-4 py-2.5 bg-surface-container-lowest text-primary border border-outline-variant rounded font-label text-label-lg">
+            Masuk Pengurus
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Page Heading -->
+      <section aria-labelledby="mobile-page-heading">
+        <h1 id="mobile-page-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Transaksi Masjid</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">
+          Lihat pemasukan dan pengeluaran yang telah dipublikasikan oleh pengurus masjid.
+        </p>
+      </section>
+
+      <!-- Search + Filter Toggle Row -->
+      <section aria-label="Pencarian dan Filter" class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="mobile-search" type="search" placeholder="Cari transaksi..." aria-label="Cari keterangan transaksi" class="w-full min-h-[44px] pl-9 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-input text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+          </div>
+          <button id="open-filter-sheet-btn" type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 bg-surface-container-lowest border border-outline-variant rounded-input text-on-surface font-label text-label-md shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">tune</span>
+            <span>Filter</span>
+          </button>
+        </div>
+
+        <!-- Quick Type Chips -->
+        <div class="flex items-center gap-2" role="group" aria-label="Filter jenis transaksi">
+          <button type="button" data-type="all" class="m-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">Semua</button>
+          <button type="button" data-type="Pemasukan" class="m-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">Pemasukan</button>
+          <button type="button" data-type="Pengeluaran" class="m-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">Pengeluaran</button>
+        </div>
+
+        <p id="mobile-count-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Menampilkan 6 transaksi terpublikasi
+        </p>
+      </section>
+
+      <!-- Transaction Cards List (No wide table, no horizontal scroll) -->
+      <section aria-label="Daftar Transaksi" id="mobile-tx-list" class="flex flex-col gap-3">
+        <!-- Populated by script -->
+      </section>
+
+      <!-- Empty State -->
+      <div id="mobile-empty-state" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 text-center flex flex-col items-center gap-2.5">
+        <span class="material-symbols-outlined text-[28px] text-on-surface-variant" aria-hidden="true">search_off</span>
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Belum ada transaksi yang sesuai</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Coba ubah kata kunci atau reset filter untuk melihat transaksi lainnya.
+        </p>
+        <button id="mobile-empty-reset" type="button" class="mt-1 min-h-[44px] px-4 py-2 bg-primary text-on-primary rounded font-label text-label-lg">
+          Reset Filter
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile, identical to Beranda) -->
+    <nav aria-label="Navigasi bawah" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant grid grid-cols-4 h-16">
+      <a href="../public-home-mobile/PublicHomeMobile.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+      </a>
+      <a href="#transaksi" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Transaksi</span>
+      </a>
+      <a href="#laporan" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">summarize</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Laporan</span>
+      </a>
+      <a href="#tentang-masjid" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mosque</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Masjid</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Filter Bottom Sheet -->
+  <div id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" hidden class="fixed inset-0 z-50 flex items-end bg-on-surface/50">
+    <div class="w-full bg-surface-container-lowest rounded-t-lg border-t border-outline-variant p-gutter-md flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="filter-sheet-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Filter Transaksi</h2>
+        <button id="close-filter-sheet" type="button" aria-label="Tutup filter" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div>
+          <label for="m-date-filter" class="font-label text-label-md text-on-surface block mb-1">Rentang Tanggal</label>
+          <select id="m-date-filter" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+            <option value="all">Semua Tanggal</option>
+            <option value="des-2026">Desember 2026</option>
+            <option value="nov-2026">November 2026</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-cat-filter" class="font-label text-label-md text-on-surface block mb-1">Kategori</label>
+          <select id="m-cat-filter" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+            <option value="all">Semua Kategori</option>
+            <option value="Infak Jumat">Infak Jumat</option>
+            <option value="Sedekah">Sedekah</option>
+            <option value="Donasi Pembangunan">Donasi Pembangunan</option>
+            <option value="Listrik dan Air">Listrik dan Air</option>
+            <option value="Kebersihan">Kebersihan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button id="m-reset-btn" type="button" class="min-h-[44px] px-4 py-2 bg-surface-container-lowest text-primary border border-outline-variant rounded font-label text-label-lg">Reset Filter</button>
+        <button id="m-apply-btn" type="button" class="min-h-[44px] px-4 py-2 bg-primary text-on-primary rounded font-label text-label-lg">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Detail Bottom Sheet -->
+  <div id="m-tx-modal" role="dialog" aria-modal="true" aria-labelledby="m-tx-title" hidden class="fixed inset-0 z-50 flex items-end bg-on-surface/50">
+    <div class="w-full bg-surface-container-lowest rounded-t-lg border-t border-outline-variant p-gutter-md flex flex-col gap-4">
+      <div class="flex items-start justify-between border-b border-outline-variant pb-3">
+        <div>
+          <h2 id="m-tx-title" class="font-headline text-title-lg text-on-surface">Detail Transaksi Publik</h2>
+          <p id="m-modal-ref" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button id="m-close-tx-modal" type="button" aria-label="Tutup detail" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <dl class="grid grid-cols-2 gap-3 text-body-md">
+        <div>
+          <dt class="text-label-sm text-on-surface-variant">Tanggal</dt>
+          <dd id="m-modal-date" class="font-medium text-on-surface mt-0.5"></dd>
+        </div>
+        <div>
+          <dt class="text-label-sm text-on-surface-variant">Jenis</dt>
+          <dd id="m-modal-type" class="font-medium text-on-surface mt-0.5"></dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="text-label-sm text-on-surface-variant">Keterangan Publik</dt>
+          <dd id="m-modal-desc" class="font-semibold text-on-surface mt-0.5"></dd>
+        </div>
+        <div>
+          <dt class="text-label-sm text-on-surface-variant">Kategori</dt>
+          <dd id="m-modal-cat" class="text-on-surface mt-0.5"></dd>
+        </div>
+        <div>
+          <dt class="text-label-sm text-on-surface-variant">Jumlah</dt>
+          <dd id="m-modal-amount" class="font-metric font-bold tabular-nums mt-0.5"></dd>
+        </div>
+        <div class="col-span-2 bg-surface-container-low rounded p-3 border border-outline-variant">
+          <dt class="text-label-sm text-on-surface-variant">Catatan Publik</dt>
+          <dd id="m-modal-note" class="text-body-sm text-on-surface mt-1"></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const transactions = [
+        { date: '12 Desember 2026', period: 'des-2026', desc: 'Infak Jumat', cat: 'Infak Jumat', type: 'Pemasukan', amount: '+Rp2.500.000', note: 'Penerimaan kotak infak Shalat Jumat pekan ke-2 Desember 2026.', ref: 'PUB-20261212-01' },
+        { date: '10 Desember 2026', period: 'des-2026', desc: 'Operasional listrik', cat: 'Listrik dan Air', type: 'Pengeluaran', amount: '-Rp850.000', note: 'Pembayaran tagihan listrik bulanan ruang utama masjid dan aula.', ref: 'PUB-20261210-04' },
+        { date: '08 Desember 2026', period: 'des-2026', desc: 'Sedekah jamaah', cat: 'Sedekah', type: 'Pemasukan', amount: '+Rp750.000', note: 'Sedekah umum jamaah untuk kegiatan kajian rutin pekanan.', ref: 'PUB-20261208-02' },
+        { date: '06 Desember 2026', period: 'des-2026', desc: 'Perlengkapan kebersihan masjid', cat: 'Kebersihan', type: 'Pengeluaran', amount: '-Rp420.000', note: 'Pengadaan alat kebersihan area wudhu dan karpet ruang shalat.', ref: 'PUB-20261206-03' },
+        { date: '05 Desember 2026', period: 'des-2026', desc: 'Infak Jumat pekan pertama', cat: 'Infak Jumat', type: 'Pemasukan', amount: '+Rp2.350.000', note: 'Penerimaan kotak infak Shalat Jumat pekan ke-1 Desember 2026.', ref: 'PUB-20261205-01' },
+        { date: '03 Desember 2026', period: 'des-2026', desc: 'Donasi perbaikan kanopi serambi', cat: 'Donasi Pembangunan', type: 'Pemasukan', amount: '+Rp1.400.000', note: 'Sumbangan terhimpun untuk perawatan kanopi serambi timur.', ref: 'PUB-20261203-02' }
+      ];
+
+      let activeType = 'all';
+      const searchInput = document.getElementById('mobile-search');
+      const dateFilter = document.getElementById('m-date-filter');
+      const catFilter = document.getElementById('m-cat-filter');
+      const listEl = document.getElementById('mobile-tx-list');
+      const emptyEl = document.getElementById('mobile-empty-state');
+      const countText = document.getElementById('mobile-count-text');
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const period = dateFilter.value;
+        const cat = catFilter.value;
+
+        const filtered = transactions.filter((tx) => {
+          if (q && !tx.desc.toLowerCase().includes(q) && !tx.cat.toLowerCase().includes(q)) return false;
+          if (period !== 'all' && tx.period !== period) return false;
+          if (cat !== 'all' && tx.cat !== cat) return false;
+          if (activeType !== 'all' && tx.type !== activeType) return false;
+          return true;
+        });
+
+        countText.textContent = `Menampilkan ${filtered.length} transaksi terpublikasi`;
+
+        if (filtered.length === 0) {
+          listEl.setAttribute('hidden', '');
+          emptyEl.removeAttribute('hidden');
+          return;
+        }
+
+        emptyEl.setAttribute('hidden', '');
+        listEl.removeAttribute('hidden');
+        listEl.innerHTML = '';
+
+        filtered.forEach((tx) => {
+          const isIncome = tx.type === 'Pemasukan';
+          const card = document.createElement('div');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('data-component-id', 'card-interactive-2');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = 'bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-2 cursor-pointer';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">${tx.desc}</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${tx.date} · ${tx.cat}</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full shrink-0 ${isIncome ? 'bg-success-container text-on-success-container' : 'bg-danger-container text-on-danger-container'}">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">${isIncome ? 'arrow_downward' : 'arrow_upward'}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${tx.type}</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ketuk untuk detail</span>
+              <span data-design-text-token="title-md" class="font-metric text-title-md tabular-nums ${isIncome ? 'text-on-success-container' : 'text-on-danger-container'}">${tx.amount}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            document.getElementById('m-modal-date').textContent = tx.date;
+            document.getElementById('m-modal-desc').textContent = tx.desc;
+            document.getElementById('m-modal-cat').textContent = tx.cat;
+            document.getElementById('m-modal-type').textContent = tx.type;
+            document.getElementById('m-modal-amount').textContent = tx.amount;
+            document.getElementById('m-modal-note').textContent = tx.note;
+            document.getElementById('m-modal-ref').textContent = 'Nomor Referensi: ' + tx.ref;
+            document.getElementById('m-tx-modal').removeAttribute('hidden');
+          });
+          listEl.appendChild(card);
+        });
+      }
+
+      function resetAll() {
+        searchInput.value = '';
+        dateFilter.value = 'all';
+        catFilter.value = 'all';
+        activeType = 'all';
+        document.querySelectorAll('.m-type-pill').forEach((p) => {
+          p.className = p.getAttribute('data-type') === 'all'
+            ? 'm-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'm-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md';
+        });
+        render();
+      }
+
+      searchInput.addEventListener('input', render);
+      document.getElementById('mobile-empty-reset').addEventListener('click', resetAll);
+      document.getElementById('m-reset-btn').addEventListener('click', () => { resetAll(); document.getElementById('filter-sheet').setAttribute('hidden', ''); });
+      document.getElementById('m-apply-btn').addEventListener('click', () => { render(); document.getElementById('filter-sheet').setAttribute('hidden', ''); });
+
+      document.querySelectorAll('.m-type-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeType = pill.getAttribute('data-type');
+          document.querySelectorAll('.m-type-pill').forEach((p) => {
+            p.className = p.getAttribute('data-type') === activeType
+              ? 'm-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md'
+              : 'm-type-pill min-h-[36px] px-3.5 py-1 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md';
+          });
+          render();
+        });
+      });
+
+      const filterSheet = document.getElementById('filter-sheet');
+      document.getElementById('open-filter-sheet-btn').addEventListener('click', () => filterSheet.removeAttribute('hidden'));
+      document.getElementById('close-filter-sheet').addEventListener('click', () => filterSheet.setAttribute('hidden', ''));
+
+      const txModal = document.getElementById('m-tx-modal');
+      document.getElementById('m-close-tx-modal').addEventListener('click', () => txModal.setAttribute('hidden', ''));
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      menuBtn.addEventListener('click', () => {
+        const isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) { drawer.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+        else { drawer.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

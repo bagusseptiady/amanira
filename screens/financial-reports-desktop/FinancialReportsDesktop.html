@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Keuangan — AMANIRA | Masjid Al-Ikhlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53d6b85fd66489ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B27',
+        'sage-green': '#24483D',
+        'muted-gold': '#D5B77A',
+        'warm-ivory': '#F5F2EA',
+        'white': '#FFFFFF',
+        'text-primary': '#17231F',
+        'text-secondary': '#66756D',
+        'border': '#E5E8E3',
+        'success': '#21845E',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'danger': '#B45B51',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#5C1813',
+        'primary': '#102B27',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9F7F0',
+        'on-primary-container': '#04201C',
+        'secondary': '#24483D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAEA',
+        'on-secondary-container': '#002018',
+        'tertiary': '#D5B77A',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#402E00',
+        'surface': '#F5F2EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF8F3',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E8E4DA',
+        'on-surface': '#17231F',
+        'on-surface-variant': '#53625A',
+        'outline': '#6B7B72',
+        'outline-variant': '#E5E8E3',
+        'error': '#B45B51',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#5C1813',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'input': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'metric-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell (identical to Beranda & Transaksi) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-[72px] flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../public-home-desktop/PublicHomeDesktop.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L19 8.5V20H5V8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M9.5 20V14C9.5 12.6193 10.6193 11.5 12 11.5C13.3807 11.5 14.5 12.6193 14.5 14V20" stroke="#D5B77A" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight leading-none">AMANIRA</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Transparansi Masjid</span>
+            </div>
+          </a>
+
+          <nav aria-label="Navigasi utama" class="flex items-center gap-1">
+            <a href="../public-home-desktop/PublicHomeDesktop.html" class="px-3.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Beranda</span>
+            </a>
+            <a href="../transaction-history-desktop/TransactionHistoryDesktop.html" class="px-3.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Transaksi</span>
+            </a>
+            <a href="#laporan" aria-current="page" class="px-3.5 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Laporan</span>
+            </a>
+            <a href="#tentang-masjid" class="px-3.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Tentang Masjid</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="mosque-selector-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 bg-surface-container-low border border-outline-variant rounded-input text-on-surface hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">mosque</span>
+              <span id="active-mosque-label" data-design-text-token="label-lg" class="font-label text-label-lg">Masjid Al-Ikhlas</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 bg-surface-container-lowest text-primary border border-outline-variant rounded hover:bg-surface-container-low hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk Pengurus</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header & Controls -->
+      <section aria-labelledby="report-page-heading" class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Data Ilustratif</span>
+            </span>
+            <span id="report-pub-date" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Tanggal Publikasi: 12 Desember 2026
+            </span>
+          </div>
+          <h1 id="report-page-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Laporan Keuangan Masjid</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-1 max-w-prose">
+            Ringkasan resmi pemasukan, pengeluaran, dan posisi saldo Masjid Al-Ikhlas yang telah disetujui pengurus.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Monthly / Annual Tabs -->
+          <div role="tablist" aria-label="Jenis laporan" class="inline-flex p-1 bg-surface-container border border-outline-variant rounded">
+            <button id="tab-bulanan" role="tab" aria-selected="true" type="button" class="report-tab min-h-[36px] px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-md">
+              Bulanan
+            </button>
+            <button id="tab-tahunan" role="tab" aria-selected="false" type="button" class="report-tab min-h-[36px] px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">
+              Tahunan
+            </button>
+          </div>
+
+          <!-- Period Selector -->
+          <label for="report-period-select" class="sr-only">Pilih periode laporan</label>
+          <select id="report-period-select" class="min-h-[44px] px-3.5 py-2 bg-surface-container-lowest border border-outline-variant rounded-input font-label text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="des-2026">Desember 2026</option>
+            <option value="nov-2026">November 2026</option>
+          </select>
+
+          <!-- Download Action -->
+          <button id="download-report-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary text-on-primary rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Unduh Laporan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Printable Report Sheet Container -->
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Report Document Header -->
+        <header class="flex items-start justify-between gap-4 border-b border-outline-variant pb-gutter-lg">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase tracking-wider">Dokumen Publikasi Resmi</p>
+            <h2 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-1">
+              Laporan Keuangan Bulanan — Desember 2026
+            </h2>
+            <p id="sheet-period" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">
+              Masjid Al-Ikhlas, Tebet, Jakarta Selatan · Periode: 1 – 31 Desember 2026
+            </p>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Status Publikasi</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container mt-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Disetujui Pengurus</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- 4 Balance Summary Cards -->
+        <section aria-label="Ringkasan Saldo Laporan" class="grid grid-cols-4 gap-gutter-md items-stretch">
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Saldo Awal</span>
+            <p id="rep-opening" data-design-text-token="metric-md" class="font-metric text-metric-md text-on-surface tabular-nums">Rp40.900.000</p>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Pemasukan</span>
+              <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">arrow_downward</span>
+            </div>
+            <p id="rep-income" data-design-text-token="metric-md" class="font-metric text-metric-md text-on-success-container tabular-nums">+Rp12.800.000</p>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Pengeluaran</span>
+              <span class="material-symbols-outlined text-[16px] text-danger" aria-hidden="true">arrow_upward</span>
+            </div>
+            <p id="rep-expense" data-design-text-token="metric-md" class="font-metric text-metric-md text-on-danger-container tabular-nums">-Rp5.200.000</p>
+          </div>
+
+          <div class="bg-primary text-on-primary rounded-md p-gutter-md flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary/85">Saldo Akhir</span>
+            <p id="rep-closing" data-design-text-token="metric-md" class="font-metric text-metric-md text-on-primary tabular-nums">Rp48.500.000</p>
+          </div>
+        </section>
+
+        <!-- Income & Expense Category Breakdown + Monthly Trend -->
+        <section aria-label="Rincian Laporan" class="grid grid-cols-12 gap-gutter-lg">
+          <!-- Income by Category (6 cols) -->
+          <div class="col-span-6 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">arrow_downward</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Pemasukan per Kategori</h3>
+              </div>
+              <span id="cat-income-total" data-design-text-token="title-sm" class="font-metric text-title-sm text-on-success-container tabular-nums">Rp12.800.000</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Infak Jumat</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp6.400.000 (50%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-success w-[50%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Infak Harian</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp2.900.000 (23%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-success w-[23%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Sedekah</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp2.100.000 (16%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-success w-[16%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Donasi Pembangunan</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp1.400.000 (11%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-success w-[11%]"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expenses by Category (6 cols) -->
+          <div class="col-span-6 border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-danger" aria-hidden="true">arrow_upward</span>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Pengeluaran per Kategori</h3>
+              </div>
+              <span id="cat-expense-total" data-design-text-token="title-sm" class="font-metric text-title-sm text-on-danger-container tabular-nums">Rp5.200.000</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Operasional</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp1.850.000 (36%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-danger w-[36%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Listrik dan Air</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp1.450.000 (28%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-danger w-[28%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Kebersihan</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp950.000 (18%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-danger w-[18%]"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="text-on-surface">Kegiatan Keagamaan</span>
+                  <span class="font-metric tabular-nums text-on-surface">Rp950.000 (18%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container"><div class="h-2 rounded-full bg-danger w-[18%]"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary Table -->
+        <section aria-label="Tabel Ringkasan Laporan" class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Ringkasan Arus Kas Bulanan (Jul – Des 2026)</h3>
+          <div class="w-full overflow-x-auto border border-outline-variant rounded-md">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Bulan</span></th>
+                    <th scope="col" class="px-5 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Saldo Awal</span></th>
+                    <th scope="col" class="px-5 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Pemasukan</span></th>
+                    <th scope="col" class="px-5 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Pengeluaran</span></th>
+                    <th scope="col" class="px-5 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Saldo Akhir</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="px-5 py-3.5 text-on-surface"><span data-design-text-token="title-sm" class="font-title text-title-sm">Desember 2026</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface-variant"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">Rp40.900.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-success-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">+Rp12.800.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-danger-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">-Rp5.200.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface"><span data-design-text-token="title-sm" class="font-metric text-title-sm tabular-nums">Rp48.500.000</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 text-on-surface"><span data-design-text-token="title-sm" class="font-title text-title-sm">November 2026</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface-variant"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">Rp33.800.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-success-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">+Rp13.400.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-danger-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">-Rp6.300.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface"><span data-design-text-token="title-sm" class="font-metric text-title-sm tabular-nums">Rp40.900.000</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 text-on-surface"><span data-design-text-token="title-sm" class="font-title text-title-sm">Oktober 2026</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface-variant"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">Rp27.700.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-success-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">+Rp11.900.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-danger-container"><span data-design-text-token="body-md" class="font-metric text-body-md tabular-nums">-Rp5.800.000</span></td>
+                    <td class="px-5 py-3.5 text-right text-on-surface"><span data-design-text-token="title-sm" class="font-metric text-title-sm tabular-nums">Rp33.800.000</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Printable Footer Note -->
+        <footer class="pt-4 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+          <span>Disusun oleh Pengurus Keuangan Masjid Al-Ikhlas melalui platform AMANIRA.</span>
+          <span>Nomor Dokumen: LAP-2026-12-PUB</span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Footer (identical to Beranda & Transaksi) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-lg">
+        <div class="col-span-5 flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L19 8.5V20H5V8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M9.5 20V14C9.5 12.6193 10.6193 11.5 12 11.5C13.3807 11.5 14.5 12.6193 14.5 14V20" stroke="#D5B77A" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">AMANIRA</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mengelola Amanah, Menjaga Kepercayaan.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-prose">
+            Keuangan masjid, terbuka untuk semua. Hanya informasi yang telah disetujui pengurus yang ditampilkan di portal publik. Data pribadi donatur dan rekening bank dijaga kerahasiaannya.
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-2">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Halaman Publik</h3>
+          <nav aria-label="Tautan footer" class="flex flex-col gap-1.5">
+            <a href="../public-home-desktop/PublicHomeDesktop.html" class="text-body-sm text-on-surface-variant hover:text-on-surface">Beranda</a>
+            <a href="../transaction-history-desktop/TransactionHistoryDesktop.html" class="text-body-sm text-on-surface-variant hover:text-on-surface">Transaksi</a>
+            <a href="#laporan" class="text-body-sm text-on-surface-variant hover:text-on-surface">Laporan Keuangan</a>
+            <a href="#tentang-masjid" class="text-body-sm text-on-surface-variant hover:text-on-surface">Tentang Masjid</a>
+          </nav>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-2">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kontak Masjid Al-Ikhlas</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Jl. Tebet Barat Dalam Raya No. 18, Tebet, Jakarta Selatan
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Telepon: (021) 8370-4120 · Email: sekretariat@masjidalikhlas-tebet.id
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Prototype Download Toast -->
+  <div id="download-toast" role="status" hidden class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-5 py-3 rounded-md shadow-lg flex items-center gap-3">
+    <span class="material-symbols-outlined text-[20px] text-tertiary" aria-hidden="true">task_alt</span>
+    <span data-design-text-token="body-md" class="font-body text-body-md">Laporan keuangan siap diunduh (prototipe).</span>
+  </div>
+
+  <script>
+    (function () {
+      const tabBulanan = document.getElementById('tab-bulanan');
+      const tabTahunan = document.getElementById('tab-tahunan');
+      const periodSelect = document.getElementById('report-period-select');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetPeriod = document.getElementById('sheet-period');
+
+      function setMode(mode) {
+        if (mode === 'bulanan') {
+          tabBulanan.className = 'report-tab min-h-[36px] px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-md';
+          tabTahunan.className = 'report-tab min-h-[36px] px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md';
+          tabBulanan.setAttribute('aria-selected', 'true');
+          tabTahunan.setAttribute('aria-selected', 'false');
+          periodSelect.innerHTML = '<option value="des-2026">Desember 2026</option><option value="nov-2026">November 2026</option>';
+          sheetTitle.textContent = 'Laporan Keuangan Bulanan — Desember 2026';
+          sheetPeriod.textContent = 'Masjid Al-Ikhlas, Tebet, Jakarta Selatan · Periode: 1 – 31 Desember 2026';
+          document.getElementById('rep-opening').textContent = 'Rp40.900.000';
+          document.getElementById('rep-income').textContent = '+Rp12.800.000';
+          document.getElementById('rep-expense').textContent = '-Rp5.200.000';
+          document.getElementById('rep-closing').textContent = 'Rp48.500.000';
+          document.getElementById('cat-income-total').textContent = 'Rp12.800.000';
+          document.getElementById('cat-expense-total').textContent = 'Rp5.200.000';
+        } else {
+          tabTahunan.className = 'report-tab min-h-[36px] px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-md';
+          tabBulanan.className = 'report-tab min-h-[36px] px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md';
+          tabTahunan.setAttribute('aria-selected', 'true');
+          tabBulanan.setAttribute('aria-selected', 'false');
+          periodSelect.innerHTML = '<option value="2026">Tahun 2026</option><option value="2025">Tahun 2025</option>';
+          sheetTitle.textContent = 'Laporan Keuangan Tahunan — Tahun 2026';
+          sheetPeriod.textContent = 'Masjid Al-Ikhlas, Tebet, Jakarta Selatan · Periode: Januari – Desember 2026';
+          document.getElementById('rep-opening').textContent = 'Rp21.400.000';
+          document.getElementById('rep-income').textContent = '+Rp142.600.000';
+          document.getElementById('rep-expense').textContent = '-Rp115.500.000';
+          document.getElementById('rep-closing').textContent = 'Rp48.500.000';
+          document.getElementById('cat-income-total').textContent = 'Rp142.600.000';
+          document.getElementById('cat-expense-total').textContent = 'Rp115.500.000';
+        }
+      }
+
+      tabBulanan.addEventListener('click', () => setMode('bulanan'));
+      tabTahunan.addEventListener('click', () => setMode('tahunan'));
+
+      document.getElementById('download-report-btn').addEventListener('click', () => {
+        const toast = document.getElementById('download-toast');
+        toast.removeAttribute('hidden');
+        setTimeout(() => toast.setAttribute('hidden', ''), 3000);
+      });
+    })();
+  </script>
+
+
+</body></html>

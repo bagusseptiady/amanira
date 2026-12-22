@@ -1,0 +1,136 @@
+# Production stack untuk VPS (Docker Compose):
+#   db (PostgreSQL, tanpa port publik) + api (.NET 9) + caddy (SPA + reverse proxy + TLS).
+#
+# Pemakaian:
+#   cp .env.example .env && nano .env
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Stack ini TERPISAH dari docker-compose.yml (PostgreSQL development lokal).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-amanira}
+      POSTGRES_USER: ${POSTGRES_USER:-amanira}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD di .env (openssl rand -hex 24)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    build:
+      context: ./backend/Amanira.Api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      # Trafik hanya datang dari Caddy di network internal; header X-Forwarded-* boleh dipercaya.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:-amanira};Username=${POSTGRES_USER:-amanira};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD di .env}"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY di .env (openssl rand -hex 32)}
+      Jwt__Issuer: Amanira.Api
+      Jwt__Audience: Amanira.Web
+      Jwt__ExpiresMinutes: ${JWT_EXPIRES_MINUTES:-480}
+      Tenant__Enforce: "true"
+      Tenant__RootDomain: ${ROOT_DOMAIN:-amanira.id}
+      # Media upload (banner pengumuman, galeri foto masjid, QRIS) tersimpan di volume persisten.
+      Media__RootPath: /data/media
+      # Langganan: satu paket (Rp50.000/bulan atau Rp500.000/tahun), uji coba 14 hari,
+      # transfer manual + verifikasi Admin Sistem. Informasi pembayaran WAJIB diisi.
+      Subscription__GraceDays: ${SUBSCRIPTION_GRACE_DAYS:-7}
+      Subscription__DemoMosqueSlug: ${SUBSCRIPTION_DEMO_SLUG:-demo}
+      Subscription__BankName: ${SUBSCRIPTION_BANK_NAME:?Set SUBSCRIPTION_BANK_NAME di .env}
+      Subscription__BankAccountNumber: ${SUBSCRIPTION_BANK_ACCOUNT_NUMBER:?Set SUBSCRIPTION_BANK_ACCOUNT_NUMBER di .env}
+      Subscription__BankAccountHolder: ${SUBSCRIPTION_BANK_ACCOUNT_HOLDER:?Set SUBSCRIPTION_BANK_ACCOUNT_HOLDER di .env}
+      Subscription__ContactEmail: ${SUBSCRIPTION_CONTACT_EMAIL:?Set SUBSCRIPTION_CONTACT_EMAIL di .env}
+      Subscription__ContactWhatsApp: ${SUBSCRIPTION_CONTACT_WHATSAPP:?Set SUBSCRIPTION_CONTACT_WHATSAPP di .env}
+      # Seed awal hanya dipakai bila database belum memiliki Admin Sistem / masjid.
+      # Tenant demo publik (demo.amanira.id) selalu dibuat dengan akun tanpa kata sandi yang
+      # diketahui; akun demo hanya bisa masuk lewat tombol demo di landing page (mode baca).
+      Seed__Admin__Name: ${SEED_ADMIN_NAME:-Admin AMANIRA}
+      Seed__Admin__Email: ${SEED_ADMIN_EMAIL:-}
+      Seed__Admin__Password: ${SEED_ADMIN_PASSWORD:-}
+      Seed__Mosque__Name: ${SEED_MOSQUE_NAME:-}
+      Seed__Mosque__Area: ${SEED_MOSQUE_AREA:-}
+      Seed__Mosque__Address: ${SEED_MOSQUE_ADDRESS:-}
+      Seed__Mosque__Phone: ${SEED_MOSQUE_PHONE:-}
+      Seed__Mosque__Email: ${SEED_MOSQUE_EMAIL:-}
+      Seed__Mosque__OpeningBalance: ${SEED_MOSQUE_OPENING_BALANCE:-0}
+    expose:
+      - "8080"
+    volumes:
+      - media:/data/media
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  caddy:
+    build:
+      context: .
+      dockerfile: deploy/caddy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      ROOT_DOMAIN: ${ROOT_DOMAIN:-amanira.id}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # origin.pem + origin.key (Cloudflare Origin Certificate) harus ada sebelum `up`.
+      - ./deploy/caddy/certs:/etc/caddy/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - edge
+      - backend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  edge:
+  backend:
+    # api & db hanya di network internal; db:5432 tidak pernah dipublikasikan ke host/internet.
+    internal: true
+
+volumes:
+  # Nama eksplisit agar tidak bentrok dengan volume development `amanira-pgdata`.
+  pgdata:
+    name: amanira-prod-pgdata
+  caddy_data:
+    name: amanira-prod-caddy-data
+  caddy_config:
+    name: amanira-prod-caddy-config
+  media:
+    name: amanira-prod-media

@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Pengurus — AMANIRA | Masjid Al-Ikhlas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53d6b85fd66489ae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#102B27',
+        'sage-green': '#24483D',
+        'muted-gold': '#D5B77A',
+        'warm-ivory': '#F5F2EA',
+        'white': '#FFFFFF',
+        'text-primary': '#17231F',
+        'text-secondary': '#66756D',
+        'border': '#E5E8E3',
+        'success': '#21845E',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'danger': '#B45B51',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#5C1813',
+        'primary': '#102B27',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9F7F0',
+        'on-primary-container': '#04201C',
+        'secondary': '#24483D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAEA',
+        'on-secondary-container': '#002018',
+        'tertiary': '#D5B77A',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFEFD4',
+        'on-tertiary-container': '#402E00',
+        'surface': '#F5F2EA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FAF8F3',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E8E4DA',
+        'on-surface': '#17231F',
+        'on-surface-variant': '#53625A',
+        'outline': '#6B7B72',
+        'outline-variant': '#E5E8E3',
+        'error': '#B45B51',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#5C1813',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'input': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'metric-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Admin Top Shell -->
+    <header class="sticky top-0 z-30 bg-primary text-on-primary border-b border-secondary">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-[72px] flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-secondary text-on-primary border border-tertiary/30">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L19 8.5V20H5V8.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M9.5 20V14C9.5 12.6193 10.6193 11.5 12 11.5C13.3807 11.5 14.5 12.6193 14.5 14V20" stroke="#D5B77A" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary tracking-tight leading-none">AMANIRA Pengurus</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/80 mt-0.5">Masjid Al-Ikhlas · Tebet</span>
+            </div>
+          </div>
+
+          <nav aria-label="Navigasi pengurus" class="flex items-center gap-1">
+            <a href="#publikasi" aria-current="page" class="px-3.5 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Antrean Publikasi</span>
+            </a>
+            <a href="../public-home-desktop/PublicHomeDesktop.html" class="px-3.5 py-2 rounded text-on-primary/80 hover:text-on-primary hover:bg-secondary/60 font-label text-label-lg inline-flex items-center gap-1.5">
+              <span data-design-text-token="label-lg">Lihat Portal Publik</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bendahara DKM</span>
+          </span>
+          <a href="../admin-login-desktop/AdminLoginDesktop.html" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded border border-on-primary/25 text-on-primary hover:bg-secondary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Keluar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Primary Action -->
+      <section aria-labelledby="admin-heading" class="flex items-end justify-between gap-gutter-lg">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Prototipe Panel Pengurus</span>
+            </span>
+          </div>
+          <h1 id="admin-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Kelola &amp; Setujui Publikasi Keuangan</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-1 max-w-prose">
+            Catat transaksi masjid dan setujui data yang siap ditampilkan di portal publik jamaah.
+          </p>
+        </div>
+
+        <button id="open-add-modal" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary text-on-primary rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Catat Transaksi Baru</span>
+        </button>
+      </section>
+
+      <!-- 3 Focused Summary Cards -->
+      <section aria-label="Ringkasan Status Pengurus" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-3">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Menunggu Persetujuan Publikasi</h2>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">pending_actions</span>
+          </header>
+          <div>
+            <p id="pending-count" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">3</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Perlu tinjauan bendahara DKM</p>
+          </div>
+        </article>
+
+        <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-3">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Terpublikasi Bulan Ini</h2>
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+          </header>
+          <div>
+            <p id="published-count" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">128</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Tampil di portal publik jamaah</p>
+          </div>
+        </article>
+
+        <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-3">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Total Saldo Kas Masjid</h2>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">account_balance_wallet</span>
+          </header>
+          <div>
+            <p data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">Rp48.500.000</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Desember 2026</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Privacy Guardrail Banner -->
+      <section aria-label="Pengingat Privasi" class="bg-primary-container border border-outline-variant rounded-md px-5 py-3.5 flex items-center gap-3 text-on-primary-container">
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shield</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md">
+          Hanya keterangan publik, kategori, dan nominal yang akan tampil di portal jamaah saat disetujui. Catatan internal dan nama donatur tetap terlindungi.
+        </p>
+      </section>
+
+      <!-- Publication Queue Table -->
+      <section aria-labelledby="queue-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="queue-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Daftar Transaksi &amp; Persetujuan Publikasi</h2>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Tanggal</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Keterangan Publik</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Kategori</span></th>
+                <th scope="col" class="px-5 py-3.5 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Jumlah</span></th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                <th scope="col" class="px-5 py-3.5 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody id="admin-tx-body" class="divide-y divide-outline-variant">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add Transaction Modal -->
+  <div id="add-tx-modal" role="dialog" aria-modal="true" aria-labelledby="add-tx-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/50 p-4">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-md w-full p-gutter-lg shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="add-tx-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Catat Transaksi Baru</h2>
+        <button id="close-add-modal" type="button" aria-label="Tutup formulir" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="add-tx-form" class="flex flex-col gap-3.5">
+        <div>
+          <label for="new-desc" class="font-label text-label-md text-on-surface block mb-1">Keterangan Publik</label>
+          <input id="new-desc" type="text" required placeholder="Contoh: Infak Kajian Ahad Pagi" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="new-type" class="font-label text-label-md text-on-surface block mb-1">Jenis</label>
+            <select id="new-type" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+              <option value="Pemasukan">Pemasukan</option>
+              <option value="Pengeluaran">Pengeluaran</option>
+            </select>
+          </div>
+          <div>
+            <label for="new-cat" class="font-label text-label-md text-on-surface block mb-1">Kategori</label>
+            <select id="new-cat" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+              <option value="Infak Jumat">Infak Jumat</option>
+              <option value="Sedekah">Sedekah</option>
+              <option value="Operasional">Operasional</option>
+              <option value="Listrik dan Air">Listrik dan Air</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="new-amount" class="font-label text-label-md text-on-surface block mb-1">Jumlah (Rp)</label>
+          <input id="new-amount" type="text" required placeholder="Contoh: 1.250.000" class="w-full min-h-[44px] px-3 py-2 bg-surface-container-low border border-outline-variant rounded-input text-body-md text-on-surface">
+        </div>
+        <button type="submit" class="mt-2 w-full min-h-[44px] px-4 py-2.5 bg-primary text-on-primary rounded font-label text-label-lg">
+          Simpan ke Antrean Publikasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const items = [
+        { date: '13 Des 2026', desc: 'Infak Kajian Ahad Subuh', cat: 'Sedekah', type: 'Pemasukan', amount: '+Rp1.350.000', status: 'pending' },
+        { date: '12 Des 2026', desc: 'Pembelian air mineral jamaah', cat: 'Operasional', type: 'Pengeluaran', amount: '-Rp240.000', status: 'pending' },
+        { date: '12 Des 2026', desc: 'Donasi karpet ruang shalat', cat: 'Donasi Pembangunan', type: 'Pemasukan', amount: '+Rp3.000.000', status: 'pending' },
+        { date: '12 Des 2026', desc: 'Infak Jumat', cat: 'Infak Jumat', type: 'Pemasukan', amount: '+Rp2.500.000', status: 'published' },
+        { date: '10 Des 2026', desc: 'Operasional listrik', cat: 'Listrik dan Air', type: 'Pengeluaran', amount: '-Rp850.000', status: 'published' }
+      ];
+
+      let publishedTotal = 128;
+      const tbody = document.getElementById('admin-tx-body');
+      const pendingEl = document.getElementById('pending-count');
+      const publishedEl = document.getElementById('published-count');
+
+      function render() {
+        const pendingCount = items.filter((i) => i.status === 'pending').length;
+        pendingEl.textContent = String(pendingCount);
+        publishedEl.textContent = String(publishedTotal);
+        tbody.innerHTML = '';
+
+        items.forEach((item, idx) => {
+          const isIncome = item.type === 'Pemasukan';
+          const isPending = item.status === 'pending';
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="px-5 py-4 whitespace-nowrap text-on-surface-variant"><span class="font-body text-body-md">${item.date}</span></td>
+            <td class="px-5 py-4 text-on-surface"><span class="font-title text-title-sm">${item.desc}</span></td>
+            <td class="px-5 py-4 text-on-surface-variant"><span class="font-body text-body-md">${item.cat}</span></td>
+            <td class="px-5 py-4 text-right whitespace-nowrap ${isIncome ? 'text-on-success-container' : 'text-on-danger-container'}">
+              <span class="font-metric text-title-sm tabular-nums">${item.amount}</span>
+            </td>
+            <td class="px-5 py-4 whitespace-nowrap">
+              ${isPending
+                ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Menunggu Persetujuan</span>'
+                : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terpublikasi</span>'
+              }
+            </td>
+            <td class="px-5 py-4 text-right whitespace-nowrap">
+              ${isPending
+                ? `<button type="button" data-approve="${idx}" class="min-h-[36px] px-3 py-1.5 bg-primary text-on-primary rounded hover:bg-secondary font-label text-label-sm">Setujui &amp; Publikasikan</button>`
+                : '<span class="font-label text-label-sm text-on-surface-variant">Sudah tayang</span>'
+              }
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('[data-approve]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-approve'));
+            items[idx].status = 'published';
+            publishedTotal += 1;
+            render();
+          });
+        });
+      }
+
+      const modal = document.getElementById('add-tx-modal');
+      document.getElementById('open-add-modal').addEventListener('click', () => modal.removeAttribute('hidden'));
+      document.getElementById('close-add-modal').addEventListener('click', () => modal.setAttribute('hidden', ''));
+      document.getElementById('add-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desc = document.getElementById('new-desc').value.trim();
+        const type = document.getElementById('new-type').value;
+        const cat = document.getElementById('new-cat').value;
+        const rawAmt = document.getElementById('new-amount').value.trim();
+        if (!desc || !rawAmt) return;
+        const prefix = type === 'Pemasukan' ? '+Rp' : '-Rp';
+        items.unshift({ date: '13 Des 2026', desc, cat, type, amount: prefix + rawAmt, status: 'pending' });
+        e.target.reset();
+        modal.setAttribute('hidden', '');
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

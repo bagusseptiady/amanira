@@ -1,0 +1,3 @@
+# SPA fallback: semua rute non-file (React Router) diarahkan ke index.html.
+# Rute /api/* ditangani lebih dulu oleh Cloudflare Pages Functions (functions/api/[[path]].js).
+/*    /index.html   200

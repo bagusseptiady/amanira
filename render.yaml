@@ -1,0 +1,78 @@
+# Render Blueprint untuk deploy demo GRATIS backend AMANIRA.
+#
+# Cara pakai:
+#   1. Hubungkan repo ke Render → New → Blueprint → pilih repo ini.
+#   2. Isi env var yang bertanda sync: false (ConnectionStrings__Default, Jwt__Key,
+#      Seed__Admin__Password) saat Render memintanya.
+#   3. Database PostgreSQL memakai Neon (gratis) — buat di https://neon.tech lalu
+#      tempel connection string-nya ke ConnectionStrings__Default.
+#
+# Catatan demo:
+#   - Tenant__Enforce=false membuat API menerima host pages.dev/onrender.com dan
+#     menampilkan semua masjid (termasuk tenant demo baca-saja) di portal gaya lokal.
+#   - Media upload disimpan di disk Render yang bersifat sementara (hilang saat redeploy).
+#   - Untuk produksi berbayar dengan subdomain <slug>.amanira.id, gunakan
+#     docker-compose.prod.yml di VPS (lihat README bagian "Deploy ke VPS").
+services:
+  - type: web
+    name: amanira-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Amanira.Api/Dockerfile
+    dockerContext: ./backend/Amanira.Api
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:10000
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      - key: Tenant__Enforce
+        value: "false"
+      - key: Tenant__RootDomain
+        value: amanira.id
+      # /data/media sudah dibuat & dimiliki user non-root "app" di Dockerfile.
+      # Tanpa volume persisten, isinya sementara (hilang saat restart/redeploy).
+      - key: Media__RootPath
+        value: /data/media
+      - key: Jwt__Issuer
+        value: Amanira.Api
+      - key: Jwt__Audience
+        value: Amanira.Web
+      - key: Jwt__ExpiresMinutes
+        value: "480"
+      - key: Jwt__Key
+        sync: false
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Subscription__GraceDays
+        value: "7"
+      - key: Subscription__DemoMosqueSlug
+        value: demo
+      - key: Subscription__BankName
+        value: BCA
+      - key: Subscription__BankAccountNumber
+        value: "7115271211"
+      - key: Subscription__BankAccountHolder
+        value: BAGUS SEPTIADY
+      - key: Subscription__ContactEmail
+        value: baguseptiady@gmail.com
+      - key: Subscription__ContactWhatsApp
+        value: "6285887081075"
+      - key: Seed__Admin__Name
+        value: Admin AMANIRA
+      - key: Seed__Admin__Email
+        value: admin@amanira.id
+      - key: Seed__Admin__Password
+        sync: false
+      - key: Seed__Mosque__Name
+        value: Masjid Al-Ikhlas
+      - key: Seed__Mosque__Area
+        value: Tebet, Jakarta Selatan
+      - key: Seed__Mosque__Address
+        value: Jl. Contoh No. 1, Tebet, Jakarta Selatan
+      - key: Seed__Mosque__OpeningBalance
+        value: "0"

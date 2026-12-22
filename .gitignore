@@ -1,0 +1,30 @@
+# dependencies / build output
+node_modules/
+dist/
+bin/
+obj/
+wwwroot/
+*.user
+
+# environment / secrets
+.env
+.env.local
+appsettings.*.local.json
+
+# production certificates, backups & logs
+deploy/caddy/certs/
+backups/
+# uploaded media & runtime data (development)
+backend/Amanira.Api/App_Data/
+
+# Cloudflare Pages local dev
+.wrangler/
+.dev.vars
+
+# logs / editors / OS
+*.log
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
