@@ -28,13 +28,9 @@ Render Web Service (Docker, ASP.NET Core 9)  ──►  Neon PostgreSQL (free)
 - Akun **Cloudflare** (gratis).
 - Akun **Render** (gratis, bisa daftar dengan GitHub).
 - Akun **Neon** (gratis, https://neon.tech).
-- Repo sudah di-push ke GitHub. Jika belum, dari root proyek:
+- Repo sudah di-push ke GitHub. Repo lokal sudah diinisialisasi di branch `main`; buat repo **kosong** (private, tanpa README/.gitignore) di GitHub, lalu dari root proyek:
 
   ```powershell
-  git init
-  git add .
-  git commit -m "AMANIRA siap deploy demo"
-  git branch -M main
   git remote add origin https://github.com/<user>/<repo>.git
   git push -u origin main
   ```
