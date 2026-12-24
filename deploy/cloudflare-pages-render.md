@@ -69,12 +69,14 @@ Render Web Service (Docker, ASP.NET Core 9)  ──►  Neon PostgreSQL (free)
    | `Jwt__Key` | String acak minimal 32 karakter (disarankan 64 hex) |
    | `Seed__Admin__Password` | Password Admin Sistem, minimal 12 karakter (simpan di password manager) |
 
-   Contoh membuat `Jwt__Key` 64 hex di PowerShell:
+   Contoh membuat `Jwt__Key` 64 hex di PowerShell (kompatibel Windows PowerShell 5.1 & PowerShell 7):
 
    ```powershell
+   $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
    $b = New-Object byte[] 32
-   [Security.Cryptography.RandomNumberGenerator]::Fill($b)
-   [Convert]::ToHexString($b).ToLower()
+   $rng.GetBytes($b)
+   $rng.Dispose()
+   ([BitConverter]::ToString($b) -replace '-', '').ToLower()
    ```
 
 5. Klik **Apply / Deploy**. Tunggu log build dan start selesai. Startup pertama otomatis menjalankan migrasi database, membuat tenant demo, paket langganan, Admin Sistem (`admin@amanira.id` dengan password yang Anda isi), dan satu masjid awal **Masjid Al-Ikhlas** (uji coba 14 hari).

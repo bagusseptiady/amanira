@@ -94,12 +94,14 @@ Back4app free berjalan di **region USA**. Agar latensi rendah dan startup pertam
 
    > Jangan mengisi `SEED__DEMODATA=true` di Production — backend sengaja menolaknya. Data demo publik (`demo`, Masjid Al-Amanah) tetap dibuat otomatis oleh seeding production tanpa akun berpassword diketahui.
 
-   Contoh membuat `JWT__KEY` 64 hex di PowerShell:
+   Contoh membuat `JWT__KEY` 64 hex di PowerShell (kompatibel Windows PowerShell 5.1 & PowerShell 7):
 
    ```powershell
+   $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
    $b = New-Object byte[] 32
-   [Security.Cryptography.RandomNumberGenerator]::Fill($b)
-   [Convert]::ToHexString($b).ToLower()
+   $rng.GetBytes($b)
+   $rng.Dispose()
+   ([BitConverter]::ToString($b) -replace '-', '').ToLower()
    ```
 
 5. Klik **Create App** / **Deploy**. Pada build pertama Back4app akan:
