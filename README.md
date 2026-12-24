@@ -66,7 +66,8 @@ Amanira/
 ├── deploy/
 │   ├── caddy/                  # Dockerfile + Caddyfile (SPA, proxy /api, TLS wildcard)
 │   ├── backup/                 # backup-db.sh, verify-restore.sh, backup.env.example
-│   └── cloudflare-pages-render.md  # Panduan deploy demo gratis Pages + Render + Neon
+│   ├── cloudflare-pages-back4app.md # Panduan deploy demo gratis Pages + Back4app + Neon (tanpa kartu)
+│   └── cloudflare-pages-render.md   # Alternatif: Pages + Render + Neon (perlu verifikasi kartu)
 ├── screens/                    # Referensi layar desain
 ├── docker-compose.yml          # PostgreSQL 16 development (container amanira-db)
 ├── docker-compose.prod.yml     # Stack VPS: db + api + caddy
@@ -372,16 +373,20 @@ Seluruh endpoint `/api/admin/subscription/*`, `/api/admin/mosques*`, `/api/admin
 - **Melihat langsung perubahan backend**: hentikan proses `dotnet run` lalu jalankan ulang (kode dikompilasi ulang otomatis oleh `dotnet run`).
 - **Seeder di Production**: `Seed__DemoData=true` ditolak di Production. Pada database kosong, Production membuat 8 kategori dasar, paket langganan, **tenant demo publik** (`demo`, data ilustratif + 18 transaksi contoh termasuk 2 `pending`, periode laporan, dan akun tanpa kata sandi yang diketahui), satu Admin Sistem dari `Seed__Admin__*`, dan satu masjid pertama dari `Seed__Mosque__*` (dengan `ReportPeriod` bulanan/tahunan dan **uji coba 14 hari**); masjid pertama tidak memiliki transaksi contoh. Jika database sudah memiliki Admin Sistem, seed awal dilewati (idempoten; tenant demo dan paket tetap dipastikan ada bila belum), sehingga `SEED_*` sebaiknya dihapus dari `.env` setelah berhasil. Jika database kosong dan `SEED_*` belum lengkap, backend gagal start dengan pesan jelas alih-alih membuat kredensial default.
 
-## Deploy Demo Gratis (Cloudflare Pages + Render + Neon)
+## Deploy Demo Gratis (Cloudflare Pages + Back4app + Neon)
 
-Untuk mencoba online **tanpa membeli domain/VPS**, tersedia jalur deploy demo gratis memakai domain bawaan Cloudflare (`https://<project>.pages.dev`):
+Untuk mencoba online **tanpa membeli domain/VPS dan tanpa kartu**, tersedia jalur deploy demo gratis memakai domain bawaan Cloudflare (`https://<project>.pages.dev`):
 
 - **Frontend** → Cloudflare Pages (root `frontend`, build `npm ci && npm run build`, output `dist`). Proxy `/api/*` dijalankan oleh Pages Function `frontend/functions/api/[[path]].js` ke `API_ORIGIN`, sehingga frontend tetap satu origin tanpa CORS.
-- **Backend .NET** → Render free web service (Docker) memakai Blueprint `render.yaml` di root repo, dengan `Tenant__Enforce=false` agar host `pages.dev`/`onrender.com` dilayani.
-- **Database** → Neon PostgreSQL free; connection string ditempel ke `ConnectionStrings__Default`.
-- **Hasil** → portal multi-masjid gaya lokal (`/?mosque=<slug>`) dengan tenant demo baca-saja **Masjid Al-Amanah** sebagai tampilan awal, plus masjid awal dari `Seed__Mosque__*` dan Admin Sistem dari `Seed__Admin__*`.
+- **Backend .NET** → **Back4app Containers** free (Docker dari `backend/Amanira.Api`, 0,25 CPU / 256 MB RAM, region USA, tanpa kartu) dengan `TENANT__ENFORCE=false` agar host `pages.dev`/`b4a.run` dilayani.
+- **Database** → Neon PostgreSQL free (disarankan region US East agar dekat dengan backend); connection string ditempel ke `CONNECTIONSTRINGS__DEFAULT`.
+- **Hasil** → portal multi-masjid gaya lokal (`/?mosque=<slug>`) dengan tenant demo baca-saja **Masjid Al-Amanah** sebagai tampilan awal, plus masjid awal dari `SEED__MOSQUE__*` dan Admin Sistem dari `SEED__ADMIN__*`.
 
-**Batasan demo gratis:** tidak ada subdomain `<slug>.amanira.id`, halaman landing/langganan pusat tidak tampil, API Render tidur setelah ±15 menit tanpa akses (cold start 30–60 detik), upload media hilang saat restart/redeploy, dan masjid awal hanya mendapat uji coba 14 hari. **Jangan pakai akun/kata sandi Development (`Amanira2026!`) atau data keuangan nyata di deployment publik.** Panduan langkah demi langkah (Neon → Render Blueprint → Cloudflare Pages → verifikasi & menjaga API tetap bangun) ada di [`deploy/cloudflare-pages-render.md`](deploy/cloudflare-pages-render.md).
+**Catatan:** variabel environment Back4app hanya menerima huruf besar, angka, dan underscore, jadi konfigurasi .NET ditulis kapital dengan `__` (mis. `CONNECTIONSTRINGS__DEFAULT`, `JWT__KEY`, `SEED__ADMIN__PASSWORD`, `TENANT__ENFORCE`); .NET tetap membacanya sebagai `ConnectionStrings:Default`, `Jwt:Key`, dst.
+
+**Batasan demo gratis:** tidak ada subdomain `<slug>.amanira.id`, halaman landing/langganan pusat tidak tampil, resource backend terbatas (0,25 CPU / 256 MB RAM), upload media hilang saat restart/redeploy, dan masjid awal hanya mendapat uji coba 14 hari. **Jangan pakai akun/kata sandi Development (`Amanira2026!`) atau data keuangan nyata di deployment publik.** Panduan langkah demi langkah (Neon → Back4app Containers → Cloudflare Pages → verifikasi) ada di [`deploy/cloudflare-pages-back4app.md`](deploy/cloudflare-pages-back4app.md).
+
+> Alternatif lama: [`deploy/cloudflare-pages-render.md`](deploy/cloudflare-pages-render.md) + `render.yaml` (Render kini meminta verifikasi kartu meskipun plan Free).
 
 ## Deploy ke VPS (Production)
 

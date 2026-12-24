@@ -1,5 +1,7 @@
 # Deploy Demo Gratis: Cloudflare Pages + Render + Neon
 
+> **Catatan (2026):** Render kini meminta verifikasi kartu pembayaran (otorisasi sementara $1, plan tetap Free) sebelum deploy. Untuk jalur **tanpa kartu**, gunakan panduan [`cloudflare-pages-back4app.md`](cloudflare-pages-back4app.md) (Cloudflare Pages + Back4app Containers + Neon). Panduan Render di bawah tetap bisa dipakai bila Anda bersedia verifikasi kartu.
+
 Panduan ini men-deploy AMANIRA sebagai **demo online gratis** memakai domain bawaan Cloudflare (`https://<project>.pages.dev`) tanpa membeli domain atau VPS.
 
 > **Ini bukan deployment produksi penuh.** Cloudflare Pages hanya melayani frontend statis; backend ASP.NET Core berjalan di Render (free) dan database di Neon (free). Konsekuensinya: tidak ada subdomain `<slug>.amanira.id`, API tidur saat tidak dipakai, upload media hilang saat redeploy, dan halaman landing/langganan pusat (`CentralLandingPage`) tidak tampil — yang tampil adalah portal multi-masjid gaya lokal dengan pemilih masjid. Untuk produksi berbayar dengan subdomain, lihat bagian **Deploy ke VPS (Production)** di README.
