@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Backup harian PostgreSQL production ke file terenkripsi (age) lalu salin ke object storage (rclone: R2 / B2 / S3).
 # Jadwalkan lewat cron/systemd timer di VPS. Lihat README bagian "Backup & Restore".
 set -Eeuo pipefail
