@@ -55,12 +55,11 @@ export function tenantPortalLabel(tenant: TenantState, slug: string): string {
 }
 
 /**
- * Badge shown next to public financial data. Only the public demo tenant is illustrative;
- * real mosque portals publish real data, even when running in local/path-based mode
- * (e.g. Cloudflare Pages without a custom domain).
+ * Badge shown next to public financial data. Local development runs on demo seed data;
+ * the public demo tenant is illustrative everywhere; real mosque portals publish real data.
  */
-export function dataStatusLabel(_mode: TenantMode, isDemo = false): string {
-  return isDemo ? 'Data Ilustratif' : 'Data Terpublikasi';
+export function dataStatusLabel(mode: TenantMode, isDemo = false): string {
+  return mode === 'local' || isDemo ? 'Data Ilustratif' : 'Data Terpublikasi';
 }
 
 /** Public URL of the read-only demo mosque tenant. */

@@ -239,7 +239,7 @@ function Footer() {
             </p>
             <p className="font-body text-body-sm text-on-surface-variant/80 pt-2">
               © {new Date().getFullYear()} AMANIRA ·{' '}
-              {activeMosque?.isDemo
+              {tenantMode === 'local'
                 ? 'Data ilustratif untuk keperluan demonstrasi.'
                 : 'Mengelola Amanah, Menjaga Kepercayaan.'}
             </p>

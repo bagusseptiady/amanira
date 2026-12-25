@@ -282,7 +282,7 @@ export function ReportsPage() {
         <div>
           <span className="pill bg-tertiary-container text-on-tertiary-container mb-1.5">
             <Icon name="verified" className="text-[14px]" />
-            {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
+            {dataStatusLabel(tenantMode)}
           </span>
           <h1 className="font-headline text-headline-md text-on-surface">Laporan Keuangan</h1>
           <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
@@ -325,7 +325,7 @@ export function ReportsPage() {
           <div className="flex items-center gap-2 mb-2">
             <span className="pill bg-tertiary-container text-on-tertiary-container">
               <Icon name="verified" className="text-[14px]" />
-              {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
+              {dataStatusLabel(tenantMode)}
             </span>
             {publishedDate && (
               <span className="font-body text-body-sm text-on-surface-variant">Tanggal Publikasi: {publishedDate}</span>
