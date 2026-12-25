@@ -1,4 +1,6 @@
-# Deploy Demo Gratis: Cloudflare Pages + Back4app Containers + Neon
+# Deploy Demo Gratis (Lama/Referensi): Cloudflare Pages + Back4app Containers + Neon
+
+> **Tidak disarankan untuk demo yang harus selalu online (2026).** Back4app Containers paket Free memberi URL sementara berbentuk `https://<app>-<acak>.back4.app` yang **kedaluwarsa setelah ±60 menit**; deployment ulang menghasilkan URL baru. URL permanen/custom domain dan auto-deploy saat push memerlukan paket berbayar. Karena `API_ORIGIN` di Cloudflare Pages harus diubah setiap kali URL berubah, jalur ini tidak cocok untuk demo publik yang dibagikan. **Gunakan panduan [`cloudflare-pages-monsterasp.md`](cloudflare-pages-monsterasp.md)** (Cloudflare Pages + MonsterASP.NET + PostgreSQL MonsterASP) yang memberi subdomain permanen `*.runasp.net` tanpa kartu. Panduan Back4app di bawah dipertahankan sebagai referensi/latar belakang.
 
 Panduan ini men-deploy AMANIRA sebagai **demo online gratis** memakai domain bawaan Cloudflare (`https://<project>.pages.dev`) **tanpa kartu kredit/debit dan tanpa VPS**. Backend ASP.NET Core dijalankan di **Back4app Containers** (Free: 0,25 CPU, 256 MB RAM, 100 GB transfer, region USA, Docker dari GitHub) dan database di **Neon PostgreSQL** (Free).
 
@@ -19,7 +21,7 @@ Back4app Containers (Docker, ASP.NET Core 9, free, region USA)  ──►  Neon 
 ```
 
 - Frontend tetap memanggil `/api` (tidak perlu ubah kode atau CORS).
-- `TENANT__ENFORCE=false` di demo membuat API menerima host `pages.dev`/`b4a.run` dan mengembalikan semua masjid, termasuk tenant demo baca-saja **Masjid Al-Amanah** yang sudah berisi data & konten contoh.
+- `TENANT__ENFORCE=false` di demo membuat API menerima host `pages.dev`/`back4.app` dan mengembalikan semua masjid, termasuk tenant demo baca-saja **Masjid Al-Amanah** yang sudah berisi data & konten contoh.
 - Variabel environment di Back4app **hanya boleh huruf besar, angka, dan underscore**, jadi nama konfigurasi .NET ditulis kapital dengan `__` (mis. `CONNECTIONSTRINGS__DEFAULT`). .NET tetap membacanya sebagai `ConnectionStrings:Default` (tidak peka huruf besar/kecil).
 - Port `8080` sudah di-`EXPOSE` di `backend/Amanira.Api/Dockerfile` dan Back4app merutekan ke port yang di-expose tersebut.
 
@@ -55,7 +57,7 @@ Back4app free berjalan di **region USA**. Agar latensi rendah dan startup pertam
    | App Name | `amanira-api` (atau nama lain yang tersedia) |
    | Branch | `main` |
    | Root | `backend/Amanira.Api` |
-   | Auto Deployment | aktifkan (opsional; redeploy otomatis setiap push ke `main`) |
+   | Auto Deployment | hanya tersedia di paket berbayar; di Free, deploy ulang manual dari dashboard setelah push |
 
 4. Tambahkan **Environment Variables** berikut (nama wajib persis huruf besar semua):
 
@@ -109,13 +111,13 @@ Back4app free berjalan di **region USA**. Agar latensi rendah dan startup pertam
    - menjalankan container dengan `ASPNETCORE_URLS=http://+:8080` (sudah di-bake di Dockerfile);
    - menjalankan migrasi EF Core dan seeding production: 8 kategori, paket langganan, tenant demo baca-saja **Masjid Al-Amanah**, satu Admin Sistem (`admin@amanira.id` + `SEED__ADMIN__PASSWORD`), dan satu masjid awal **Masjid Al-Ikhlas** (uji coba 14 hari).
 6. Tunggu status deploy **Ready/Available** dan log menampilkan `Now listening on: http://[::]:8080` serta seeding selesai.
-7. Buka URL aplikasi dari dashboard Back4app, bentuknya `https://<appname>-<username>.b4a.run` (salin URL aktual dari dashboard), lalu cek:
+7. Buka URL aplikasi dari dashboard Back4app. Pada paket Free, bentuk URL-nya sementara: `https://<app>-<acak>.back4.app` (bukan `*.b4a.run`), dan **URL kedaluwarsa setelah ±60 menit** (dashboard menandai `URL Expired`, request berikutnya mengembalikan 404). Deploy ulang menghasilkan URL baru yang juga sementara. Untuk sementara selama URL masih aktif, cek:
 
    ```text
-   https://<appname>-<username>.b4a.run/api/health
+   https://<app>-<acak>.back4.app/api/health
    ```
 
-   Harus membalas `{"status":"ok",...}`.
+   Harus membalas `{"status":"ok",...}`. Untuk URL permanen dan auto-deploy, Back4app memerlukan paket berbayar; karena itu gunakan panduan MonsterASP untuk demo yang persisten.
 
 > Jika build/deploy gagal, buka log build & running di dashboard Back4app. Penyebab umum: nama environment variable salah/tidak kapital, `Root` bukan `backend/Amanira.Api`, atau database Neon belum bisa diakses.
 
@@ -136,12 +138,12 @@ Back4app free berjalan di **region USA**. Agar latensi rendah dan startup pertam
 
    | Variable | Nilai |
    | --- | --- |
-   | `API_ORIGIN` | `https://<appname>-<username>.b4a.run` (tanpa garis miring akhir) |
+   | `API_ORIGIN` | `https://<app>-<acak>.back4.app` (tanpa garis miring akhir; pada Free URL ini kedaluwarsa ±60 menit) |
 
 5. Klik **Save and Deploy**. Cloudflare otomatis men-deploy Pages Function `frontend/functions/api/[[path]].js`, `_redirects` (SPA fallback), dan `_headers` (header keamanan dasar).
 6. Setelah selesai, buka URL bawaan Cloudflare, mis. **`https://amanira.pages.dev/`** (jika nama `amanira` sudah dipakai, Cloudflare memberi nama lain seperti `amanira-xxxx.pages.dev`).
 
-> Kalau nanti URL backend Back4app berubah, cukup perbarui `API_ORIGIN` di Cloudflare Pages lalu **Retry deployment**.
+> **URL Back4app free kedaluwarsa.** Setelah ±60 menit, URL `https://<app>-<acak>.back4.app` mati (404). Back4app free tidak menyediakan URL permanen; setiap redeploy membuat URL baru. Jadi Anda harus memperbarui `API_ORIGIN` di Cloudflare Pages lalu **Retry deployment** setiap kali URL berubah — tidak praktis untuk demo yang dibagikan. Ini alasan utama beralih ke MonsterASP (`https://<site>.runasp.net`).
 
 ## 4. Verifikasi
 
@@ -158,6 +160,7 @@ Back4app free berjalan di **region USA**. Agar latensi rendah dan startup pertam
 - **Tanpa subdomain per masjid.** `pages.dev` tidak mendukung wildcard subdomain; frontend berjalan dalam mode lokal (`/?mosque=<slug>`) dengan pemilih masjid.
 - **Halaman landing/langganan pusat tidak tampil** di `pages.dev`; yang tampil adalah portal publik gaya lokal.
 - **Resource Back4app Free**: 0,25 CPU, 256 MB RAM, 100 GB transfer, region USA. Tidak ada penagihan kartu; jika butuh resource lebih, paket Shared berbayar ($5/bulan) atau pindah ke VPS.
+- **URL sementara 60 menit.** Paket Free memberi URL `https://<app>-<acak>.back4.app` yang kedaluwarsa setelah ±60 menit dan berganti saat redeploy; URL permanen/custom domain dan auto-deploy butuh paket berbayar. Untuk demo persisten tanpa kartu, gunakan [`cloudflare-pages-monsterasp.md`](cloudflare-pages-monsterasp.md).
 - **Media upload sementara.** Disk container bersifat ephemeral: gambar yang diunggah hilang saat container restart/redeploy. Untuk demo, gunakan gambar bawaan (`/images/hero-mosque.jpg`, `/images/sample-qris.png`) atau terima bahwa upload bersifat sementara.
 - **Uji coba 14 hari.** Masjid awal mendapat trial 14 hari; setelah itu panel pengurusnya terkunci hingga Admin Sistem memperpanjang lewat **Kelola Masjid**. Portal publik tetap online.
 - **`TENANT__ENFORCE=false` hanya untuk demo.** Jangan gunakan konfigurasi ini untuk data keuangan nyata atau multi-tenant publik. Jangan pernah memakai akun/kata sandi Development (`Amanira2026!`) di deployment publik.

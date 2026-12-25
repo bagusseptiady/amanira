@@ -66,8 +66,9 @@ Amanira/
 ├── deploy/
 │   ├── caddy/                  # Dockerfile + Caddyfile (SPA, proxy /api, TLS wildcard)
 │   ├── backup/                 # backup-db.sh, verify-restore.sh, backup.env.example
-│   ├── cloudflare-pages-back4app.md # Panduan deploy demo gratis Pages + Back4app + Neon (tanpa kartu)
-│   └── cloudflare-pages-render.md   # Alternatif: Pages + Render + Neon (perlu verifikasi kartu)
+│   ├── cloudflare-pages-monsterasp.md # Panduan utama deploy demo gratis Pages + MonsterASP + PostgreSQL (tanpa kartu)
+│   ├── cloudflare-pages-back4app.md   # Referensi lama: Pages + Back4app + Neon (URL free kedaluwarsa 60 menit)
+│   └── cloudflare-pages-render.md     # Alternatif: Pages + Render + Neon (perlu verifikasi kartu)
 ├── screens/                    # Referensi layar desain
 ├── docker-compose.yml          # PostgreSQL 16 development (container amanira-db)
 ├── docker-compose.prod.yml     # Stack VPS: db + api + caddy
@@ -373,20 +374,24 @@ Seluruh endpoint `/api/admin/subscription/*`, `/api/admin/mosques*`, `/api/admin
 - **Melihat langsung perubahan backend**: hentikan proses `dotnet run` lalu jalankan ulang (kode dikompilasi ulang otomatis oleh `dotnet run`).
 - **Seeder di Production**: `Seed__DemoData=true` ditolak di Production. Pada database kosong, Production membuat 8 kategori dasar, paket langganan, **tenant demo publik** (`demo`, data ilustratif + 18 transaksi contoh termasuk 2 `pending`, periode laporan, dan akun tanpa kata sandi yang diketahui), satu Admin Sistem dari `Seed__Admin__*`, dan satu masjid pertama dari `Seed__Mosque__*` (dengan `ReportPeriod` bulanan/tahunan dan **uji coba 14 hari**); masjid pertama tidak memiliki transaksi contoh. Jika database sudah memiliki Admin Sistem, seed awal dilewati (idempoten; tenant demo dan paket tetap dipastikan ada bila belum), sehingga `SEED_*` sebaiknya dihapus dari `.env` setelah berhasil. Jika database kosong dan `SEED_*` belum lengkap, backend gagal start dengan pesan jelas alih-alih membuat kredensial default.
 
-## Deploy Demo Gratis (Cloudflare Pages + Back4app + Neon)
+## Deploy Demo Gratis (Cloudflare Pages + MonsterASP.NET)
 
-Untuk mencoba online **tanpa membeli domain/VPS dan tanpa kartu**, tersedia jalur deploy demo gratis memakai domain bawaan Cloudflare (`https://<project>.pages.dev`):
+Untuk mencoba online **tanpa membeli domain/VPS dan tanpa kartu**, tersedia jalur deploy demo gratis memakai domain bawaan Cloudflare (`https://<project>.pages.dev`) dengan backend **MonsterASP.NET Free**:
 
 - **Frontend** → Cloudflare Pages (root `frontend`, build `npm ci && npm run build`, output `dist`). Proxy `/api/*` dijalankan oleh Pages Function `frontend/functions/api/[[path]].js` ke `API_ORIGIN`, sehingga frontend tetap satu origin tanpa CORS.
-- **Backend .NET** → **Back4app Containers** free (Docker dari `backend/Amanira.Api`, 0,25 CPU / 256 MB RAM, region USA, tanpa kartu) dengan `TENANT__ENFORCE=false` agar host `pages.dev`/`b4a.run` dilayani.
-- **Database** → Neon PostgreSQL free (disarankan region US East agar dekat dengan backend); connection string ditempel ke `CONNECTIONSTRINGS__DEFAULT`.
+- **Backend .NET** → **MonsterASP.NET Free** (Windows/IIS, ASP.NET Core 9 di-`dotnet publish` dari GitHub, subdomain permanen `https://<site>.runasp.net`, 256 MB RAM / 5 GB disk, region EU). Environment variable disimpan di panel **Scripting → Environment variables** dengan `TENANT__ENFORCE=false`, `MEDIA__ROOTPATH=App_Data\media`, plus `JWT__*`, `SUBSCRIPTION__*`, dan `SEED__*`.
+- **Database** → **PostgreSQL MonsterASP Free** (PgBouncer transaction pooling, ±1 GB); connection string Npgsql ditempel ke `CONNECTIONSTRINGS__DEFAULT`.
 - **Hasil** → portal multi-masjid gaya lokal (`/?mosque=<slug>`) dengan tenant demo baca-saja **Masjid Al-Amanah** sebagai tampilan awal, plus masjid awal dari `SEED__MOSQUE__*` dan Admin Sistem dari `SEED__ADMIN__*`.
+- **Deploy** → di paket Free MonsterASP tidak ada auto-deploy: push ke `main`, lalu buka **Git deploy → Pull latest → Build & publish** (pilih `backend\Amanira.Api\Amanira.Api.csproj`). Cloudflare Pages men-deploy frontend otomatis.
+- **HTTPS** → MonsterASP Free memerlukan **support ticket manual** untuk mengaktifkan Let's Encrypt. Sebelum aktif, `API_ORIGIN` di Cloudflare Pages memakai `http://<site>.runasp.net` (hanya untuk demo, karena segmen Cloudflare→origin belum terenkripsi); setelah sertifikat aktif, ganti ke `https://<site>.runasp.net` lalu **Retry deployment**.
 
-**Catatan:** variabel environment Back4app hanya menerima huruf besar, angka, dan underscore, jadi konfigurasi .NET ditulis kapital dengan `__` (mis. `CONNECTIONSTRINGS__DEFAULT`, `JWT__KEY`, `SEED__ADMIN__PASSWORD`, `TENANT__ENFORCE`); .NET tetap membacanya sebagai `ConnectionStrings:Default`, `Jwt:Key`, dst.
+**Catatan:** variabel environment di MonsterASP memakai `__` untuk nested key (mis. `CONNECTIONSTRINGS__DEFAULT`, `JWT__KEY`, `SEED__ADMIN__PASSWORD`, `TENANT__ENFORCE`); .NET membacanya sebagai `ConnectionStrings:Default`, `Jwt:Key`, dst. Anda dapat memakai nama huruf besar atau campuran; .NET tidak peka huruf besar/kecil. Gunakan path Windows `App_Data\media` (bukan `/data/media`).
 
-**Batasan demo gratis:** tidak ada subdomain `<slug>.amanira.id`, halaman landing/langganan pusat tidak tampil, resource backend terbatas (0,25 CPU / 256 MB RAM), upload media hilang saat restart/redeploy, dan masjid awal hanya mendapat uji coba 14 hari. **Jangan pakai akun/kata sandi Development (`Amanira2026!`) atau data keuangan nyata di deployment publik.** Panduan langkah demi langkah (Neon → Back4app Containers → Cloudflare Pages → verifikasi) ada di [`deploy/cloudflare-pages-back4app.md`](deploy/cloudflare-pages-back4app.md).
+**Batasan demo gratis:** tidak ada subdomain `<slug>.amanira.id`, halaman landing/langganan pusat tidak tampil, resource backend terbatas (256 MB RAM), region EU (latensi lebih tinggi dari Indonesia), paket Free tanpa backup harian, dan masjid awal hanya mendapat uji coba 14 hari. Media di `App_Data\media` bertahan saat rebuild/publish (sudah diuji), tetapi tetap tanpa backup otomatis. **Jangan pakai akun/kata sandi Development (`Amanira2026!`) atau data keuangan nyata di deployment publik.** Panduan langkah demi langkah (website MonsterASP → PostgreSQL → environment variable → Git deploy → HTTPS via tiket → Cloudflare Pages → verifikasi) ada di [`deploy/cloudflare-pages-monsterasp.md`](deploy/cloudflare-pages-monsterasp.md).
 
-> Alternatif lama: [`deploy/cloudflare-pages-render.md`](deploy/cloudflare-pages-render.md) + `render.yaml` (Render kini meminta verifikasi kartu meskipun plan Free).
+> **Mengapa bukan Back4app?** Back4app Containers free memberi URL sementara `https://<app>-<acak>.back4.app` yang **kedaluwarsa setelah ±60 menit**; URL permanen dan auto-deploy perlu paket berbayar. Panduan lama [`deploy/cloudflare-pages-back4app.md`](deploy/cloudflare-pages-back4app.md) disimpan sebagai referensi.
+>
+> Alternatif lain: [`deploy/cloudflare-pages-render.md`](deploy/cloudflare-pages-render.md) + `render.yaml` (Render kini meminta verifikasi kartu meskipun plan Free).
 
 ## Deploy ke VPS (Production)
 

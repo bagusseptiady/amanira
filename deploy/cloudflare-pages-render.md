@@ -1,6 +1,6 @@
 # Deploy Demo Gratis: Cloudflare Pages + Render + Neon
 
-> **Catatan (2026):** Render kini meminta verifikasi kartu pembayaran (otorisasi sementara $1, plan tetap Free) sebelum deploy. Untuk jalur **tanpa kartu**, gunakan panduan [`cloudflare-pages-back4app.md`](cloudflare-pages-back4app.md) (Cloudflare Pages + Back4app Containers + Neon). Panduan Render di bawah tetap bisa dipakai bila Anda bersedia verifikasi kartu.
+> **Catatan (2026):** Render kini meminta verifikasi kartu pembayaran (otorisasi sementara $1, plan tetap Free) sebelum deploy. Untuk jalur **tanpa kartu** yang persisten, gunakan panduan [`cloudflare-pages-monsterasp.md`](cloudflare-pages-monsterasp.md) (Cloudflare Pages + MonsterASP.NET + PostgreSQL MonsterASP). Panduan Back4app lama (`cloudflare-pages-back4app.md`) tidak disarankan karena URL container Free kedaluwarsa setelah ±60 menit. Panduan Render di bawah tetap bisa dipakai bila Anda bersedia verifikasi kartu.
 
 Panduan ini men-deploy AMANIRA sebagai **demo online gratis** memakai domain bawaan Cloudflare (`https://<project>.pages.dev`) tanpa membeli domain atau VPS.
 
