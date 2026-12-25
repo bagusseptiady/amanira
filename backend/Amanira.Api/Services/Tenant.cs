@@ -148,9 +148,11 @@ public sealed class TenantMiddleware
     {
         var path = context.Request.Path.Value ?? "";
 
-        // Container/orchestrator health probes may use any internal Host header.
+        // Container/orchestrator health probes and Caddy's internal on-demand TLS check may use
+        // any internal Host header (e.g. api:8080).
         if (path.Equals("/api/health", StringComparison.OrdinalIgnoreCase) ||
-            path.StartsWith("/api/health/", StringComparison.OrdinalIgnoreCase))
+            path.StartsWith("/api/health/", StringComparison.OrdinalIgnoreCase) ||
+            path.Equals("/api/internal/tls-ask", StringComparison.OrdinalIgnoreCase))
         {
             await _next(context);
             return;

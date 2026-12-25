@@ -423,19 +423,17 @@ sudo ufw enable
 
 Hardening dasar yang disarankan: login SSH hanya dengan kunci (nonaktifkan `PasswordAuthentication`), `PermitRootLogin no`, `sudo apt install -y unattended-upgrades fail2ban` dan aktifkan, serta pantau log (`docker compose -f docker-compose.prod.yml logs -f`).
 
-### 2. DNS & sertifikat TLS wildcard
+### 2. DNS & sertifikat TLS (Let's Encrypt langsung, tanpa Cloudflare)
 
-1. Buat record DNS di Cloudflare (atau penyedia DNS lain):
+1. Buat record DNS di registrar domain (mis. DomaiNesia/Rumahweb), semuanya mengarah ke IP publik VPS:
    - `A @` → IP publik VPS
-   - `A *` (wildcard, sekaligus mencakup `demo.amanira.id` dan subdomain masjid) → IP publik VPS
-   - (opsional) `AAAA` bila VPS mendukung IPv6.
-2. **Opsi A — Cloudflare Origin Certificate (gratis, dipakai compose ini):**
-   - Cloudflare SSL/TLS mode **Full (strict)**, aktifkan proxy (awan oranye) untuk `@` dan `*`.
-   - Buat Origin Certificate di dashboard Cloudflare yang mencakup `amanira.id` dan `*.amanira.id`, simpan file di VPS:
-     `deploy/caddy/certs/origin.pem` dan `deploy/caddy/certs/origin.key` (folder `deploy/caddy/certs/` sudah di-ignore git). `caddy` me-mount folder tersebut read-only ke `/etc/caddy/certs`.
-   - Catatan: Universal SSL gratis Cloudflare hanya mencakup satu level subdomain, dan Origin Certificate berlaku hingga 15 tahun; perpanjang sebelum kedaluwarsa.
-3. **Opsi B — Let's Encrypt wildcard via DNS-01 (tanpa proxy Cloudflare):** build Caddy dengan modul DNS penyedia DNS Anda, aktifkan challenge DNS-01 untuk `tls`, dan arahkan record `A @` + `A *` langsung ke IP VPS.
-4. Uji DNS setelah propagasi: `dig +short amanira.id` dan `dig +short al-ikhlas.amanira.id` harus mengembalikan IP yang benar.
+   - `A www` → IP publik VPS
+   - `A *` (wildcard, mencakup `demo.amanira.id` dan seluruh subdomain masjid `<slug>.amanira.id`) → IP publik VPS
+2. Caddy di container `caddy` mengurus HTTPS otomatis via **Let's Encrypt HTTP-01** (port 80 & 443 harus terbuka). Karena memakai *on-demand TLS*, sertifikat untuk subdomain diterbitkan saat pertama kali diakses dan hanya bila subdomain itu valid:
+   - `amanira.id`, `www.amanira.id` (host pusat), `demo.amanira.id` selalu diizinkan;
+   - `<slug>.amanira.id` diizinkan hanya jika slug masjid ada di database (Caddy menanyakan `/api/internal/tls-ask`; endpoint ini diblokir dari internet oleh Caddy).
+   - Tidak perlu menyalin sertifikat manual dan tidak perlu akun Cloudflare.
+3. Uji DNS setelah propagasi: `dig +short amanira.id`, `dig +short www.amanira.id`, dan `dig +short demo.amanira.id` harus mengembalikan IP VPS. Untuk subdomain baru, pastikan record wildcard `*` sudah ada agar tidak perlu menambah record satu per satu.
 
 ### 3. Konfigurasi & menjalankan stack
 
@@ -447,6 +445,7 @@ chmod 600 .env
 # Isi .env:
 #   POSTGRES_PASSWORD     -> openssl rand -hex 24
 #   JWT_KEY               -> openssl rand -hex 32
+#   ACME_EMAIL            -> email kontak Let's Encrypt (mis. admin@amanira.id)
 #   SUBSCRIPTION_BANK_NAME, SUBSCRIPTION_BANK_ACCOUNT_NUMBER,
 #   SUBSCRIPTION_BANK_ACCOUNT_HOLDER, SUBSCRIPTION_CONTACT_EMAIL,
 #   SUBSCRIPTION_CONTACT_WHATSAPP  -> data resmi (wajib, bukan placeholder)
@@ -455,9 +454,10 @@ chmod 600 .env
 #   SEED_MOSQUE_NAME, SEED_MOSQUE_AREA, SEED_MOSQUE_ADDRESS, SEED_MOSQUE_PHONE,
 #   SEED_MOSQUE_EMAIL, SEED_MOSQUE_OPENING_BALANCE
 nano .env
-mkdir -p deploy/caddy/certs && chmod 700 deploy/caddy/certs
-# salin origin.pem & origin.key ke deploy/caddy/certs/ (chmod 600 origin.key)
+chmod 600 .env
 
+# Persiapan VPS sekali saja (swap 2 GB, firewall, fail2ban, Docker):
+sudo bash deploy/vps/setup.sh
 docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml ps
 curl -fsS https://amanira.id/api/health

@@ -1,9 +1,30 @@
 # Satu situs Caddy melayani apex (direktori + Admin Sistem) dan seluruh subdomain masjid.
-# TLS memakai Cloudflare Origin Certificate (Full strict) yang di-mount ke /etc/caddy/certs.
-# Lihat README bagian "Deploy ke VPS" untuk DNS, Cloudflare, dan alternatif DNS-01.
+# TLS memakai Let's Encrypt langsung (tanpa Cloudflare): sertifikat untuk apex/www/subdomain
+# diterbitkan otomatis via HTTP-01. Subdomain baru (demo, <slug>.amanira.id) hanya diizinkan
+# bila tenant-nya terdaftar di database (on-demand TLS ask -> /api/internal/tls-ask).
+#
+# Prasyarat DNS di registrar (record A ke IP publik VPS):
+#   @      -> IP VPS
+#   www    -> IP VPS
+#   *      -> IP VPS   (wildcard, mencakup demo.amanira.id dan seluruh subdomain masjid)
 
-{$ROOT_DOMAIN:amanira.id}, *.{$ROOT_DOMAIN:amanira.id} {
-	tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
+{
+	email {$ACME_EMAIL:admin@amanira.id}
+	on_demand_tls {
+		ask http://api:8080/api/internal/tls-ask
+	}
+}
+
+# HTTP -> HTTPS. Caddy hanya me-redirect, tidak melayani konten di port 80.
+:80 {
+	redir https://{host}{uri} permanent
+}
+
+# Catch-all HTTPS: host asli diteruskan ke backend (tenant ditentukan dari Host header).
+https:// {
+	tls {
+		on_demand
+	}
 
 	encode zstd gzip
 
@@ -16,6 +37,11 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+	}
+
+	# Endpoint internal hanya untuk Caddy ask; jangan pernah diekspos ke publik.
+	handle /api/internal/* {
+		respond 404
 	}
 
 	# API hanya dijangkau lewat Caddy; Host asli (termasuk subdomain) diteruskan ke backend.

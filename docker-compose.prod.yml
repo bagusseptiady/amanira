@@ -17,6 +17,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD di .env (openssl rand -hex 24)}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    mem_limit: 512m
     networks:
       - backend
     healthcheck:
@@ -77,6 +78,7 @@ services:
       - "8080"
     volumes:
       - media:/data/media
+    mem_limit: 512m
     networks:
       - backend
     healthcheck:
@@ -101,14 +103,14 @@ services:
         condition: service_healthy
     environment:
       ROOT_DOMAIN: ${ROOT_DOMAIN:-amanira.id}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@amanira.id}
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      # origin.pem + origin.key (Cloudflare Origin Certificate) harus ada sebelum `up`.
-      - ./deploy/caddy/certs:/etc/caddy/certs:ro
       - caddy_data:/data
       - caddy_config:/config
+    mem_limit: 256m
     networks:
       - edge
       - backend

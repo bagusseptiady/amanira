@@ -192,4 +192,24 @@ app.MapGet("/api/health", () => Results.Ok(new
     timeUtc = DateTime.UtcNow
 }));
 
+// On-demand TLS authorization for Caddy (deploy/caddy/Caddyfile): certificate is issued only
+// for the apex/www host, the demo tenant, or an existing mosque subdomain. Never exposed publicly
+// (Caddy blocks /api/internal/* from the internet).
+app.MapGet("/api/internal/tls-ask", async (HttpContext context, AppDbContext db) =>
+{
+    var domain = (context.Request.Query["domain"].ToString() ?? "").Trim().TrimEnd('.').ToLowerInvariant();
+    var root = (tenantOptions.RootDomain ?? "").Trim().Trim('.').ToLowerInvariant();
+    if (root.Length == 0 || domain.Length == 0) return Results.NotFound();
+    if (domain == root || domain == $"www.{root}") return Results.Ok();
+    var suffix = $".{root}";
+    if (domain.EndsWith(suffix, StringComparison.Ordinal))
+    {
+        var slug = domain[..^suffix.Length];
+        if (slug.Length is > 0 and <= 80 && !slug.Contains('.') &&
+            await db.Mosques.AnyAsync(m => m.Slug == slug, context.RequestAborted))
+            return Results.Ok();
+    }
+    return Results.NotFound();
+});
+
 app.Run();
