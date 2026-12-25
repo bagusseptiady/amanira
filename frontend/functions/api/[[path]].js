@@ -64,6 +64,14 @@ export async function onRequest(context) {
     headers.set(key, value);
   }
 
+  // Teruskan metadata klien dari Cloudflare ke backend. Tanpa ini backend hanya melihat
+  // IP egress Cloudflare, sehingga rate limit per-IP (login, demo, donasi) berlaku
+  // bersama untuk semua pengunjung. Nilai dari header klien sudah dibuang di atas.
+  const clientIp = request.headers.get('cf-connecting-ip');
+  if (clientIp) headers.set('x-forwarded-for', clientIp);
+  headers.set('x-forwarded-proto', incoming.protocol.replace(':', ''));
+  headers.set('x-forwarded-host', incoming.host);
+
   const init = {
     method: request.method,
     headers,
