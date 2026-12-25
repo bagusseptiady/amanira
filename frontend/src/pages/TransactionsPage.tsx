@@ -22,7 +22,7 @@ const CATEGORY_ORDER = [
 type TypeFilter = 'all' | 'Pemasukan' | 'Pengeluaran';
 
 export function TransactionsPage() {
-  const { activeSlug, tenantMode } = useMosque();
+  const { activeSlug, activeMosque, tenantMode } = useMosque();
   const [items, setItems] = useState<PublicTransaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -138,7 +138,7 @@ export function TransactionsPage() {
           <div className="flex items-center gap-2">
             <span className="pill bg-tertiary-container text-on-tertiary-container">
               <Icon name="verified" className="text-[14px]" />
-              {dataStatusLabel(tenantMode)}
+              {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
             </span>
             {lastPublishedAt && (
               <span className="font-body text-body-sm text-on-surface-variant">
@@ -158,7 +158,7 @@ export function TransactionsPage() {
             <div className="flex items-center gap-2 mb-2">
               <span className="pill bg-tertiary-container text-on-tertiary-container">
                 <Icon name="verified" className="text-[14px]" />
-                {dataStatusLabel(tenantMode)}
+                {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
               </span>
               {lastPublishedAt && (
                 <span className="font-body text-body-sm text-on-surface-variant">

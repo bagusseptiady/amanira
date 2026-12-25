@@ -12,7 +12,7 @@ const PRIVACY_TEXT =
 
 export function TransactionDetailPage() {
   const { reference = '' } = useParams();
-  const { activeSlug, tenantMode } = useMosque();
+  const { activeSlug, activeMosque, tenantMode } = useMosque();
   const [detail, setDetail] = useState<TransactionDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -108,7 +108,7 @@ export function TransactionDetailPage() {
           </Link>
           <span className="pill bg-tertiary-container text-on-tertiary-container">
             <Icon name="verified" className="text-[13px]" />
-            {dataStatusLabel(tenantMode)}
+            {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
           </span>
         </div>
 
@@ -232,7 +232,7 @@ export function TransactionDetailPage() {
                   </span>
                   <span className="pill bg-tertiary-container text-on-tertiary-container">
                     <Icon name="verified" className="text-[14px]" />
-                    {dataStatusLabel(tenantMode)}
+                    {dataStatusLabel(tenantMode, !!activeMosque?.isDemo)}
                   </span>
                 </div>
                 <h1 className="font-headline text-headline-lg text-on-surface">{detail.category}</h1>
