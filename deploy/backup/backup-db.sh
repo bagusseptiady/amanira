@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Backup harian PostgreSQL production ke file terenkripsi (age) lalu salin ke object storage (rclone: R2 / B2 / S3).
 # Jadwalkan lewat cron/systemd timer di VPS. Lihat README bagian "Backup & Restore".
 set -Eeuo pipefail
@@ -20,14 +20,14 @@ RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-30}"
 AGE_RECIPIENT="${AGE_RECIPIENT:-}"
 RCLONE_REMOTE="${RCLONE_REMOTE:-}"
 
-for bin in docker age rclone; do
+for bin in docker age; do
   if ! command -v "$bin" >/dev/null 2>&1; then
     echo "ERROR: '$bin' belum terpasang." >&2
     exit 1
   fi
 done
 : "${AGE_RECIPIENT:?Set AGE_RECIPIENT (public key age1...) di /etc/amanira/backup.env}"
-: "${RCLONE_REMOTE:?Set RCLONE_REMOTE (mis. r2:amanira-backups/vps) di /etc/amanira/backup.env}"
+
 if ! [[ "$RETENTION_DAYS" =~ ^[0-9]+$ ]] || (( RETENTION_DAYS < 7 )); then
   echo "ERROR: BACKUP_RETENTION_DAYS harus angka >= 7." >&2
   exit 1
@@ -59,13 +59,19 @@ mv "$tmp" "$file"
 chmod 600 "$file"
 [[ -s "$file" ]] || { echo "ERROR: file backup kosong." >&2; exit 1; }
 
-remote_file="${RCLONE_REMOTE%/}/$(basename "$file")"
-rclone copyto "$file" "$remote_file"
-# Pastikan file benar-benar ada di remote sebelum backup lama dipangkas.
-rclone lsjson "$remote_file" >/dev/null
+if [[ -n "$RCLONE_REMOTE" ]]; then
+  if ! command -v rclone >/dev/null 2>&1; then
+    echo "ERROR: rclone belum terpasang untuk RCLONE_REMOTE." >&2
+    exit 1
+  fi
+  remote_file="${RCLONE_REMOTE%/}/$(basename "$file")"
+  rclone copyto "$file" "$remote_file"
+  # Pastikan file benar-benar ada di remote sebelum backup lama dipangkas.
+  rclone lsjson "$remote_file" >/dev/null
+  rclone delete --min-age "${RETENTION_DAYS}d" --include 'amanira-*.dump.age' "$RCLONE_REMOTE"
+fi
 
-# Retensi lokal & remote (hanya file dengan prefix amanira- di folder backup khusus).
+# Retensi lokal (hanya file dengan prefix amanira- di folder backup khusus).
 find "$BACKUP_DIR" -maxdepth 1 -type f -name 'amanira-*.dump.age' -mtime +"$RETENTION_DAYS" -delete
-rclone delete --min-age "${RETENTION_DAYS}d" --include 'amanira-*.dump.age' "$RCLONE_REMOTE"
 
-echo "[$(date -u +%FT%TZ)] Backup OK: $(basename "$file") ($(du -h "$file" | cut -f1)) -> $RCLONE_REMOTE"
+echo "[$(date -u +%FT%TZ)] Backup OK: $(basename "$file") ($(du -h "$file" | cut -f1)) -> ${RCLONE_REMOTE:-lokal}"
